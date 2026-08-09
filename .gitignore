@@ -1,0 +1,8 @@
+config.yml
+config.nas.yml
+node_modules
+.husky/_
+test/tmp/
+vendor
+Gemfile.lock
+package-lock.json

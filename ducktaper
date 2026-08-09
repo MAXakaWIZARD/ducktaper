@@ -1,0 +1,257 @@
+#!/usr/bin/env ruby
+require 'rubygems'
+require 'bundler/setup'
+
+require 'yaml'
+require 'json'
+require 'fileutils'
+require 'terminal-table'
+require 'nokogiri'
+require 'mediainfo'
+require 'optparse'
+require './lib/movie_scanner.rb'
+require './lib/utils.rb'
+
+params = {}
+OptionParser.new do |opts|
+  opts.on('--skip-checking-locations')
+  opts.on('--skip-mediainfo')
+  opts.on('--skip-cache')
+  opts.on('--log-mediainfo')
+  opts.on('--dry-run')
+  opts.on('-c CONFIG', '--config CONFIG', String)
+end.parse!(into: params)
+
+skip_mediainfo = params.key?(:'skip-mediainfo')
+skip_cache = params.key?(:'skip-cache') || skip_mediainfo
+skip_checking_locations = params.key?(:'skip-checking-locations')
+log_mediainfo = params.key?(:'log-mediainfo')
+dry_run = params.key?(:'dry-run')
+
+if params.key?(:'config')
+  config_path = params[:'config']
+else
+  config_path = './config.yml'
+end
+
+def load_config(config_path)
+  config = YAML.load_file(config_path)
+  raise 'Error loading config' unless config.is_a?(Hash)
+  raise 'No sources found in config' unless config.key?('sources') and !config['sources'].empty?
+  config['logs_dir'] = "#{config['export_dir']}/logs"
+  config
+end
+
+config = load_config(config_path)
+scanner = MovieScanner.new(config)
+
+unless skip_mediainfo
+  ENV['MEDIAINFO_XML_PARSER'] = 'nokogiri'
+  if config.key?('mediainfo_path') and !config['mediainfo_path'].empty?
+    if File.exist?(config['mediainfo_path'])
+      ENV['MEDIAINFO_PATH'] = config['mediainfo_path']
+    else
+      puts "Mediainfo not found: #{config['mediainfo_path']}"
+      puts 'Trying default one...'
+    end
+  end
+end
+
+#check sources
+config['sources'].each do |source, source_config|
+  puts '*' * 120
+  puts "Checking source: #{source}"
+
+  raise 'No directories found in config' unless source_config.key?('locations') and !source_config['locations'].empty?
+
+  unless skip_checking_locations
+    puts 'Checking dirs...'
+
+    #check directories config
+    source_config['locations'].each do |cat, dirs|
+      dirs.each do |dir|
+        unless Dir.exist?(dir)
+          puts "Directory #{dir} not exists"
+          raise 'All dirs in config should exist'
+        end
+      end
+    end
+  end
+end
+
+if log_mediainfo
+  FileUtils.mkdir_p(config['logs_dir'])
+end
+
+#scan videos
+config['sources'].each do |source, source_config|
+  puts '*' * 120
+  puts "Processing source: #{source}"
+
+  all_videos = []
+  missing_from_cache = []
+  invalid_names = []
+  scanned_count = 0
+  cached_count = 0
+  excluded_count = 0
+
+  if skip_cache
+    puts 'Skipped loading cache...'
+    cache = {}
+  else
+    puts 'Loading cache...'
+    cache = scanner.load_cache(source)
+  end
+
+  puts 'Scanning dirs...'
+
+  exclusion_list = source_config.fetch('exclude', [])
+
+  source_config['locations'].each do |cat, dirs|
+    dirs.each do |dir|
+      puts '-' * 120
+      puts "Scanning dir: #{dir}"
+
+      unless Dir.exist?(dir)
+        puts 'Dir not exists - SKIPPED'
+        next
+      end
+
+      dir_videos = scanner.scan_dir(dir)
+      next if dir_videos.empty?
+
+      dir_videos.each do |video_path|
+        if exclusion_list.any? { |excluded_dir| video_path.start_with?(excluded_dir) }
+          puts "[X] #{video_path}"
+          excluded_count += 1
+          next
+        end
+
+        # cutoff file extension
+        file_name = File.basename(video_path, '.*')
+        unless Utils.is_valid_video_filename(file_name)
+          invalid_names << file_name
+          next
+        end
+
+        file_size = File.size(video_path)
+
+        video_title = Utils.get_video_title(file_name, cat, config['prepend_loc_to_title'])
+        cache_key = scanner.get_cache_key(video_title, file_size)
+
+        if cache.key?(cache_key)
+          puts "[C] #{video_path}"
+
+          cached_count += 1
+          item = cache[cache_key]
+        else
+          puts "[R] #{video_path}"
+
+          missing_from_cache << video_path
+          scanned_count += 1
+
+          file_dir = File.dirname(video_path)
+          subdir = file_dir.sub(dir, '').delete_prefix('/').delete_prefix('\\')
+
+          item = {
+              title: video_title,
+              size: file_size,
+              mtime: File.mtime(video_path).to_i,
+              source: source,
+              subdir: subdir,
+          }
+
+          unless skip_mediainfo
+            raw_media_info = MediaInfo.from(video_path).xml
+            item = item.merge(
+              scanner.parse_media_info(raw_media_info)
+            )
+
+            if log_mediainfo
+              xml_path = "#{config['logs_dir']}/#{source} - #{video_title}.xml"
+              puts "Saving mediainfo to #{xml_path}"
+              File.write(xml_path, raw_media_info)
+            end
+          end
+        end
+
+        all_videos << item
+      end
+    end
+  end
+
+  if all_videos.empty?
+    puts 'Nothing found'
+  else
+    puts 'Sorting data...'
+    all_videos.sort_by! { |x| x[:title] }
+  end
+
+  if dry_run
+    puts 'Saving data... [DRY RUN]'
+  else
+    puts skip_cache ? 'Saving data... [no cache]' : 'Saving data...'
+    scanner.save(source, all_videos, skip_cache: skip_cache)
+  end
+
+  unless all_videos.empty?
+    table_headings = ['File', 'Size, Mb']
+    unless skip_mediainfo
+      table_headings << 'Width'
+      table_headings << 'Height'
+      table_headings << 'Kbps'
+      table_headings << 'FPS'
+      table_headings << 'Duration'
+      table_headings << 'Mtime'
+    end
+
+    table = Terminal::Table.new :headings => table_headings
+
+    all_videos.each do |video|
+      row = [
+        video[:title],
+        Utils.format_file_size(video[:size])
+      ]
+      unless skip_mediainfo
+        row << video[:width]
+        row << video[:height]
+        row << video[:bitrate].div(1024)
+        row << video[:framerate]
+        row << Utils.format_duration(video[:duration])
+        row << Time.at(video[:mtime]).strftime('%Y-%m-%d %H:%M:%S')
+      end
+
+      table << row
+    end
+
+    table.align_column(1, :right)
+    unless skip_mediainfo
+      table.align_column(2, :right)
+      table.align_column(3, :right)
+      table.align_column(4, :right)
+      table.align_column(5, :right)
+      table.align_column(6, :right)
+    end
+
+    puts ''
+    puts 'Videos:'
+    puts table
+
+    puts ''
+    puts "Total files: #{scanned_count + cached_count}"
+    puts "Total scanned: #{scanned_count}"
+    puts "Total from cache: #{cached_count}"
+    puts "Total excluded: #{excluded_count}"
+
+    if !skip_cache and !missing_from_cache.empty?
+      puts "Added to cache: #{missing_from_cache.length}"
+    end
+
+    unless invalid_names.empty?
+      puts "Invalid names: #{invalid_names.length}"
+      puts ''
+      puts 'Invalid file names:'
+      puts invalid_names
+    end
+  end
+end

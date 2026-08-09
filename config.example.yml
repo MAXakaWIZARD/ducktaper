@@ -1,0 +1,11 @@
+export_dir: ./export
+#mediainfo_path: /usr/local/bin/mediainfo
+prepend_loc_to_title: false
+sources:
+  nas:
+    export_file_prefix: movies_nas_
+    exclude:
+      - /Volumes/video/C1/some_subdir
+    locations:
+      C1:
+        - /Volumes/video/C1

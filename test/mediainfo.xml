@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<MediaInfo
+    xmlns="https://mediaarea.net/mediainfo"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="https://mediaarea.net/mediainfo https://mediaarea.net/mediainfo/mediainfo_2_0.xsd"
+    version="2.0">
+<creatingLibrary version="17.10" url="https://mediaarea.net/MediaInfo">MediaInfoLib</creatingLibrary>
+<media ref="/Volumes/movies/2016-01-01 - Canada trip.mp4">
+<track type="General">
+<VideoCount>1</VideoCount>
+<AudioCount>1</AudioCount>
+<FileExtension>mp4</FileExtension>
+<Format>MPEG-4</Format>
+<Format_Profile>Base Media</Format_Profile>
+<CodecID>isom</CodecID>
+<FileSize>3729713934</FileSize>
+<Duration>2476.724</Duration>
+<OverallBitRate_Mode>VBR</OverallBitRate_Mode>
+<OverallBitRate>12047249</OverallBitRate>
+<FrameRate>30.000</FrameRate>
+<FrameCount>74301</FrameCount>
+<StreamSize>2544695</StreamSize>
+<HeaderSize>2544687</HeaderSize>
+<DataSize>3727169247</DataSize>
+<FooterSize>0</FooterSize>
+<IsStreamable>Yes</IsStreamable>
+<File_Created_Date>UTC 2018-08-20 14:08:20.409</File_Created_Date>
+<File_Created_Date_Local>2018-08-20 16:08:20.409</File_Created_Date_Local>
+<File_Modified_Date>UTC 2016-04-16 20:15:21.277</File_Modified_Date>
+<File_Modified_Date_Local>2016-04-16 22:15:21.277</File_Modified_Date_Local>
+<Encoded_Application>Lavf55.12.100</Encoded_Application>
+</track>
+
+<track type="Video">
+<StreamOrder>0</StreamOrder>
+<ID>1</ID>
+<Format>AVC</Format>
+<Format_Profile>Main</Format_Profile>
+<Format_Level>5</Format_Level>
+<Format_Settings_CABAC>Yes</Format_Settings_CABAC>
+<Format_Settings_RefFrames>6</Format_Settings_RefFrames>
+<CodecID>avc1</CodecID>
+<Duration>2476.700</Duration>
+<BitRate>12000000</BitRate>
+<Width>1920</Width>
+<Height>1080</Height>
+<Stored_Height>1088</Stored_Height>
+<Sampled_Width>1920</Sampled_Width>
+<Sampled_Height>1080</Sampled_Height>
+<PixelAspectRatio>1.000</PixelAspectRatio>
+<DisplayAspectRatio>1.778</DisplayAspectRatio>
+<Rotation>0.000</Rotation>
+<FrameRate_Mode>CFR</FrameRate_Mode>
+<FrameRate_Mode_Original>VFR</FrameRate_Mode_Original>
+<FrameRate>30.000</FrameRate>
+<FrameCount>74301</FrameCount>
+<ColorSpace>YUV</ColorSpace>
+<ChromaSubsampling>4:2:0</ChromaSubsampling>
+<BitDepth>8</BitDepth>
+<ScanType>Progressive</ScanType>
+<StreamSize>3697451076</StreamSize>
+<Encoded_Library>x264 - core 124 r2019+178 69a0443</Encoded_Library>
+<Encoded_Library_Name>x264</Encoded_Library_Name>
+<Encoded_Library_Version>core 124 r2019+178 69a0443</Encoded_Library_Version>
+<Encoded_Library_Settings>cabac=1 / ref=6 / deblock=1:0:0 / analyse=0x1:0x111 / me=hex / subme=6 / psy=1 / psy_rd=1.00:0.00 / mixed_ref=1 / me_range=16 / chroma_me=1 / trellis=1 / 8x8dct=0 / cqm=0 / deadzone=21,11 / fast_pskip=1 / chroma_qp_offset=-2 / threads=12 / sliced_threads=0 / nr=0 / decimate=1 / interlaced=0 / bluray_compat=0 / constrained_intra=0 / bframes=3 / b_pyramid=2 / b_adapt=1 / b_bias=0 / direct=1 / weightb=1 / open_gop=0 / weightp=2 / keyint=60 / keyint_min=25 / scenecut=40 / intra_refresh=0 / rc_lookahead=40 / rc=2pass / mbtree=1 / bitrate=12000 / ratetol=1.0 / qcomp=0.60 / qpmin=10 / qpmax=51 / qpstep=4 / cplxblur=20.0 / qblur=0.5 / vbv_maxrate=12000 / vbv_bufsize=24000 / nal_hrd=none / ip_ratio=1.41 / aq=1:1.00</Encoded_Library_Settings>
+<Language>en</Language>
+</track>
+
+<track type="Audio">
+<StreamOrder>1</StreamOrder>
+<ID>2</ID>
+<Format>AAC</Format>
+<Format_Profile>LC</Format_Profile>
+<CodecID>mp4a-40-2</CodecID>
+<Duration>2476.724</Duration>
+<Duration_LastFrame>-0.010</Duration_LastFrame>
+<BitRate_Mode>VBR</BitRate_Mode>
+<BitRate>96000</BitRate>
+<BitRate_Maximum>12000000</BitRate_Maximum>
+<Channels>2</Channels>
+<ChannelPositions>Front: L R</ChannelPositions>
+<ChannelLayout>L R</ChannelLayout>
+<SamplesPerFrame>1024</SamplesPerFrame>
+<SamplingRate>44100</SamplingRate>
+<SamplingCount>109223528</SamplingCount>
+<FrameRate>43.066</FrameRate>
+<FrameCount>106664</FrameCount>
+<Compression_Mode>Lossy</Compression_Mode>
+<StreamSize>29718163</StreamSize>
+<StreamSize_Proportion>0.00797</StreamSize_Proportion>
+<Language>en</Language>
+<Default>Yes</Default>
+<AlternateGroup>1</AlternateGroup>
+</track>
+
+</media>
+</MediaInfo>
+
