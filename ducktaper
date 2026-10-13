@@ -130,7 +130,7 @@ config['sources'].each do |source, source_config|
         # cutoff file extension
         file_name = File.basename(video_path, '.*')
         unless Utils.is_valid_video_filename(file_name)
-          invalid_names << file_name
+          invalid_names << "#{file_name} (#{video_path})"
           next
         end
 
