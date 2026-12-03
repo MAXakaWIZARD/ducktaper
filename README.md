@@ -6,7 +6,8 @@ A console tool for scanning video files and dumping info in JSON format
 
 ## Features
 * cache for preventing redundant mediainfo runs
-* mediainfo output logging
+* mediainfo output logging (optional)
+* supported file types: mp4, mkv, avi, mpg, mpeg, wmv, mov
 
 ## Dumped info
 * title
