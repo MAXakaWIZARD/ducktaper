@@ -3,6 +3,16 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+## [1.1.0](https://github.com/MAXakaWIZARD/ducktaper/compare/v1.0.0...v1.1.0) (2026-12-03)
+
+### Features
+
+* add arguments descriptions, improve console help display ([21dba2b](https://github.com/MAXakaWIZARD/ducktaper/commit/21dba2ba83e1846b095c92e5eebadc30ce3a28c0))
+
+### Bug Fixes
+
+* display mtime regardless of skip-mediainfo flag ([cd0daf7](https://github.com/MAXakaWIZARD/ducktaper/commit/cd0daf7a8be06327886106a38b1155080a407ce1))
+
 ## 1.0.0 (2026-12-03)
 
 ### Features
