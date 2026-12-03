@@ -18,8 +18,8 @@ A console tool for scanning video files and dumping info in JSON format
 ## Env
 * Ruby 3.2
 * Bundler 4
-* Node 22
-* NPM 10
+* Node 22 (optional, only for release process)
+* NPM 10 (optional, only for release process)
 
 ## Setup
 1. copy config file and modify to your needs
