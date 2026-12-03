@@ -14,12 +14,18 @@ require './lib/utils.rb'
 
 params = {}
 OptionParser.new do |opts|
-  opts.on('--skip-checking-locations')
-  opts.on('--skip-mediainfo')
-  opts.on('--skip-cache')
-  opts.on('--log-mediainfo')
-  opts.on('--dry-run')
-  opts.on('-c CONFIG', '--config CONFIG', String)
+  opts.banner = <<~BANNER
+    Ducktaper
+    If it walks like a video and quacks like a video... dump it to JSON
+    Usage: ducktaper [options]  
+  BANNER
+
+  opts.on('--skip-checking-locations', 'Do not check all locations existence before the scan')
+  opts.on('--skip-mediainfo', 'Do not run mediainfo (dump will contain only basic info)')
+  opts.on('--skip-cache', 'Do not read/store metadata cache')
+  opts.on('--log-mediainfo', 'Log mediainfo output for each video')
+  opts.on('--dry-run', 'Dry run, just do the scan, skip writing any data')
+  opts.on('-c CONFIG', '--config CONFIG', String, 'Config file path (assuming ./config.yml if not provided)')
 end.parse!(into: params)
 
 skip_mediainfo = params.key?(:'skip-mediainfo')

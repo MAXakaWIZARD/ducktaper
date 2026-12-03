@@ -9,11 +9,14 @@ A console tool for scanning video files and dumping info in JSON format
 * mediainfo output logging (optional)
 * supported file types: mp4, mkv, avi, mpg, mpeg, wmv, mov
 
-## Dumped info
+## Dumped info (basic)
 * title
 * size (bytes)
+* mtime
 * source (according to config file)
 * subdir (if any)
+
+## Dumped info (with mediainfo)
 * width
 * height
 * bitrate (bytes/sec)
@@ -93,3 +96,19 @@ bundle update
 ## Docs
 download mediainfo: https://mediaarea.net/en/MediaInfo/Download
 mediainfo file format: https://mediaarea.net/MediaConch/Documentation/DataFormat#structure-of-a-mediainfo-xml
+
+## Complete reference
+```bash
+ruby ducktaper --help
+```
+```
+Ducktaper
+If it walks like a video and quacks like a video... dump it to JSON
+Usage: ducktaper [options]  
+        --skip-checking-locations    Do not check all locations existence before the scan
+        --skip-mediainfo             Do not run mediainfo (dump will contain only basic info)
+        --skip-cache                 Do not read/store metadata cache
+        --log-mediainfo              Log mediainfo output for each video
+        --dry-run                    Dry run, just do the scan, skip writing any data
+    -c, --config CONFIG              Config file path (assuming ./config.yml if not provided)
+```
