@@ -4,6 +4,10 @@ If it walks like a video and quacks like a video... dump it to JSON
 ## What it really is
 A console tool for scanning video files and dumping info in JSON format
 
+## Features
+* cache for preventing redundant mediainfo runs
+* mediainfo output logging
+
 ## Dumped info
 * title
 * size (bytes)
@@ -15,11 +19,14 @@ A console tool for scanning video files and dumping info in JSON format
 * duration (secs)
 * framerate (fps)
 
-## Env
+## Env (running)
 * Ruby 3.2
 * Bundler 4
-* Node 22 (optional, only for release process)
-* NPM 10 (optional, only for release process)
+
+## Env (maintenance)
+* Rake + minitest (test runs)
+* Node 22 (release process)
+* NPM 10 (release process)
 
 ## Setup
 1. copy config file and modify to your needs
