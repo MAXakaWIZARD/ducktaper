@@ -195,14 +195,13 @@ config['sources'].each do |source, source_config|
   end
 
   unless all_videos.empty?
-    table_headings = ['File', 'Size, Mb']
+    table_headings = ['File', 'Size, Mb', 'Mtime']
     unless skip_mediainfo
       table_headings << 'Width'
       table_headings << 'Height'
       table_headings << 'Kbps'
       table_headings << 'FPS'
       table_headings << 'Duration'
-      table_headings << 'Mtime'
     end
 
     table = Terminal::Table.new :headings => table_headings
@@ -210,23 +209,24 @@ config['sources'].each do |source, source_config|
     all_videos.each do |video|
       row = [
         video[:title],
-        Utils.format_file_size(video[:size])
+        Utils.format_file_size(video[:size]),
+        Time.at(video[:mtime]).strftime('%Y-%m-%d %H:%M:%S')
       ]
+
       unless skip_mediainfo
         row << video[:width]
         row << video[:height]
         row << video[:bitrate].div(1024)
         row << video[:framerate]
         row << Utils.format_duration(video[:duration])
-        row << Time.at(video[:mtime]).strftime('%Y-%m-%d %H:%M:%S')
       end
 
       table << row
     end
 
     table.align_column(1, :right)
+
     unless skip_mediainfo
-      table.align_column(2, :right)
       table.align_column(3, :right)
       table.align_column(4, :right)
       table.align_column(5, :right)
