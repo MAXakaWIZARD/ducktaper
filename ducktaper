@@ -135,6 +135,8 @@ config['sources'].each do |source, source_config|
         end
 
         file_size = File.size(video_path)
+        file_dir = File.dirname(video_path)
+        subdir = file_dir.sub(dir, '').delete_prefix('/').delete_prefix('\\')
 
         video_title = Utils.get_video_title(file_name, cat, config['prepend_loc_to_title'])
         cache_key = scanner.get_cache_key(video_title, file_size)
@@ -144,14 +146,12 @@ config['sources'].each do |source, source_config|
 
           cached_count += 1
           item = cache[cache_key]
+          item[:subdir] = subdir
         else
           puts "[R] #{video_path}"
 
           missing_from_cache << video_path
           scanned_count += 1
-
-          file_dir = File.dirname(video_path)
-          subdir = file_dir.sub(dir, '').delete_prefix('/').delete_prefix('\\')
 
           item = {
               title: video_title,
